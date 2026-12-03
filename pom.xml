@@ -49,6 +49,15 @@
         <module>metrics-helidon</module>
       </modules>
     </profile>
+    <profile>
+      <id>metrics-jex</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>metrics-jex</module>
+      </modules>
+    </profile>
   </profiles>
 
 </project>
