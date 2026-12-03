@@ -3,6 +3,8 @@
 Provides an optional Helidon WebServer filter that records request duration using
 avaje-metrics.
 
+This module requires Java 21 or later and is included in the Maven reactor only on JDK 21+.
+
 Each request is recorded as a `web.server.request` timer with `method`, `route`, and
 `status` tags. The route tag uses Helidon's matched route template. Unmatched requests use
 the fixed value `unmatched`; raw request paths are never used as metric labels.

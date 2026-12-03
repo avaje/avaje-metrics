@@ -19,7 +19,7 @@ export modules.
 | `avaje-metrics-statsd` | StatsD / DogStatsD reporter | [metrics-statsd/README.md](metrics-statsd/README.md) |
 | `avaje-metrics-graphite` | Graphite reporter and sender | [metrics-graphite/README.md](metrics-graphite/README.md) |
 | `avaje-metrics-ebean` | Ebean `MetricSupplier` integration | [metrics-ebean/README.md](metrics-ebean/README.md) |
-| `avaje-metrics-helidon` | Helidon WebServer request metrics filter | [metrics-helidon/README.md](metrics-helidon/README.md) |
+| `avaje-metrics-helidon` | Helidon WebServer request metrics filter (Java 21+) | [metrics-helidon/README.md](metrics-helidon/README.md) |
 
 ## Documentation & Guides
 

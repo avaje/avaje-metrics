@@ -31,7 +31,6 @@
     <module>metrics-graphite</module>
     <module>metrics-ebean</module>
     <module>metrics-ebean-insight</module>
-    <module>metrics-helidon</module>
     <module>metrics-statsd</module>
     <module>metrics-prometheus</module>
     <module>metrics-otel-trace</module>
@@ -39,5 +38,17 @@
     <module>metrics-otel-producer</module>
     <module>metrics-otel</module>
   </modules>
+
+  <profiles>
+    <profile>
+      <id>metrics-helidon</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>metrics-helidon</module>
+      </modules>
+    </profile>
+  </profiles>
 
 </project>
