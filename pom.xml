@@ -39,4 +39,16 @@
     <module>metrics-otel</module>
   </modules>
 
+  <profiles>
+    <profile>
+      <id>metrics-helidon</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>metrics-helidon</module>
+      </modules>
+    </profile>
+  </profiles>
+
 </project>
