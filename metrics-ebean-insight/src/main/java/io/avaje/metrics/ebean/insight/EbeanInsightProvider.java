@@ -24,6 +24,10 @@ import static io.avaje.metrics.CollectionMode.DELTA;
  *
  * <p>The provider owns an unregistered Ebean metric supplier. Registry
  * configuration remains the responsibility of the caller.
+ *
+ * <p>Databases are optional. A provider built without any database forwards
+ * only the Avaje registry metrics to Insight, which suits applications that
+ * report to an Insight server but have no Ebean database.
  */
 public final class EbeanInsightProvider implements MetricsProvider {
 
@@ -63,9 +67,6 @@ public final class EbeanInsightProvider implements MetricsProvider {
 
     this.registry = Objects.requireNonNull(registry, "registry");
     Objects.requireNonNull(databases, "databases");
-    if (databases.isEmpty()) {
-      throw new IllegalArgumentException("at least one database is required");
-    }
     this.insightClient = Objects.requireNonNull(insightClient, "insightClient");
     this.insightFilter = Objects.requireNonNull(insightFilter, "insightFilter");
     this.exportFilter = Objects.requireNonNull(exportFilter, "exportFilter");
@@ -86,6 +87,9 @@ public final class EbeanInsightProvider implements MetricsProvider {
 
   /**
    * Create a provider builder using the default registry.
+   *
+   * <p>Add databases via {@link Builder#database(Database)} as required. When no
+   * database is added only the Avaje registry metrics are sent to Insight.
    */
   public static Builder builder(InsightClient insightClient) {
     return new Builder(Metrics.registry(), insightClient);
