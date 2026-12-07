@@ -9,6 +9,7 @@
 
   <artifactId>avaje-metrics-ebean-insight</artifactId>
   <name>avaje-metrics-ebean-insight</name>
+  <version>10.5.1-RC2</version>
   <description>Convenience aggregator combining avaje-metrics-ebean and ebean-insight.</description>
 
   <properties>
@@ -26,7 +27,7 @@
     <dependency>
       <groupId>io.avaje</groupId>
       <artifactId>avaje-metrics-ebean</artifactId>
-      <version>${project.version}</version>
+      <version>10.5-RC2</version>
     </dependency>
 
     <dependency>
