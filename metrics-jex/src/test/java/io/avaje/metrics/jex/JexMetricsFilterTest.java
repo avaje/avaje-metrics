@@ -2,6 +2,7 @@ package io.avaje.metrics.jex;
 
 import io.avaje.jex.http.Context;
 import io.avaje.jex.http.HttpFilter.FilterChain;
+import io.avaje.jex.http.HttpResponseException;
 import io.avaje.metrics.CollectionMode;
 import io.avaje.metrics.Metrics;
 import io.avaje.metrics.Timer;
@@ -109,6 +110,27 @@ class JexMetricsFilterTest {
         assertThat(stats.id().name()).isEqualTo("web.server.request.error");
         assertThat(stats.id().tags().array())
           .containsExactly("method:GET", "route:/users/{id}", "status:500");
+      });
+  }
+
+  @Test
+  void httpResponseExceptionUsesItsStatus() {
+    var registry = Metrics.createRegistry();
+    var filter = JexMetricsFilter.builder(registry).build();
+    var context = context("/users/42", "GET", "/users/{id}");
+    var chain = mock(FilterChain.class);
+    var error = new HttpResponseException(401, "Unauthorized");
+    doThrow(error).when(chain).proceed();
+
+    assertThatThrownBy(() -> filter.filter(context, chain))
+      .isSameAs(error);
+
+    assertThat(timerStats(registry.collectMetrics(CollectionMode.CUMULATIVE)))
+      .singleElement()
+      .satisfies(stats -> {
+        assertThat(stats.id().name()).isEqualTo("web.server.request.error");
+        assertThat(stats.id().tags().array())
+          .containsExactly("method:GET", "route:/users/{id}", "status:401");
       });
   }
 

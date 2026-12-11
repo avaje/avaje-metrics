@@ -2,6 +2,7 @@ package io.avaje.metrics.jex;
 
 import io.avaje.jex.http.Context;
 import io.avaje.jex.http.HttpFilter;
+import io.avaje.jex.http.HttpResponseException;
 import io.avaje.metrics.MetricRegistry;
 import io.avaje.metrics.Metrics;
 import io.avaje.metrics.Tags;
@@ -59,11 +60,14 @@ public final class JexMetricsFilter implements HttpFilter {
       error = t;
       throw t;
     } finally {
-      timerFor(ctx.method(), ctx.matchedPath(), responseStatus(ctx)).addEventSince(error == null, startNanos);
+      timerFor(ctx.method(), ctx.matchedPath(), responseStatus(ctx, error)).addEventSince(error == null, startNanos);
     }
   }
 
-  private int responseStatus(Context ctx) {
+  private int responseStatus(Context ctx, Throwable error) {
+    if (error instanceof HttpResponseException responseException) {
+      return responseException.status();
+    }
     int status = ctx.status();
     if (status == 0) {
       return ctx.responseSent() ? 200 : 204;
