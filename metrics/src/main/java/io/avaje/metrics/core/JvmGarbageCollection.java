@@ -11,7 +11,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.LongSupplier;
+import java.util.stream.Collectors;
 
+import static java.lang.System.Logger.Level.DEBUG;
 import static java.lang.System.Logger.Level.INFO;
 
 /**
@@ -27,11 +29,23 @@ final class JvmGarbageCollection {
     List<GarbageCollectorMXBean> gcMXBeans = ManagementFactory.getGarbageCollectorMXBeans();
     if (!gcMXBeans.isEmpty()) {
       registerMxBeans(registry, gcMXBeans, globalTags);
+      if (log.isLoggable(DEBUG)) {
+        String collectors = gcMXBeans.stream()
+          .map(GarbageCollectorMXBean::getName)
+          .collect(Collectors.joining(", ", "[", "]"));
+        log.log(DEBUG, "Registered JVM GC metrics via GarbageCollectorMXBeans, collectors=" + collectors);
+      }
       return;
     }
     List<HsPerfDataGc.Collector> perfCollectors = HsPerfDataGc.discover();
     if (!perfCollectors.isEmpty()) {
       registerPerfCollectors(registry, perfCollectors, globalTags);
+      if (log.isLoggable(DEBUG)) {
+        String collectors = perfCollectors.stream()
+          .map(HsPerfDataGc.Collector::name)
+          .collect(Collectors.joining(", ", "[", "]"));
+        log.log(DEBUG, "Registered JVM GC metrics via hsperfdata, collectors=" + collectors);
+      }
       return;
     }
     log.log(INFO, "GC metrics not available, empty GarbageCollectorMXBeans (for GraalVM G1 use --enable-monitoring=jvmstat)");
